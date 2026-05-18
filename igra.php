@@ -2,7 +2,6 @@
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // 2D tabela igralcev
     $igralci = [];
     for ($i = 1; $i <= 3; $i++) {
         $igralci[] = [
@@ -19,16 +18,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// 2D tabela igralcev
 $igralci = $_SESSION['igralci'];
 
-// Kocke za vsakega igralca
 $kocke_vsi = [];
 for ($i = 0; $i < 3; $i++) {
     $kocke_vsi[$i] = [rand(1,6), rand(1,6), rand(1,6)];
 }
 
-// 1D tabela vsot
 $vsote = [];
 for ($i = 0; $i < 3; $i++) {
     $vsote[$i] = array_sum($kocke_vsi[$i]);
